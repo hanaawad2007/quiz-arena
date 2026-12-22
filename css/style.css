@@ -1,0 +1,9 @@
+/* style.css - Quiz Arena
+   TODO: style the whole page yourself.
+   Required:
+   - --accent must be YOUR personal colour (see the brief, part B)
+   - #start must use var(--accent) as its background colour
+   - visible rules for .active, .correct, .wrong and .invalid */
+:root {
+  --accent: #000000; /* TODO: your personal colour */
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Arena</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Quiz Arena</h1>
+    <p id="status" role="status">Loading questions...</p>
+    <button id="retry" type="button" hidden>Try again</button>
+  </header>
+
+  <main>
+    <section id="bank-section" aria-labelledby="bank-title">
+      <h2 id="bank-title">Question bank</h2>
+      <div id="categories" role="group" aria-label="Categories"></div>
+      <ul id="bank"></ul>
+      <button id="start" type="button" disabled>Start quiz</button>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-title" hidden>
+      <h2 id="quiz-title">Quiz</h2>
+      <p id="progress"></p>
+      <p id="score">Score: 0</p>
+      <h3 id="question-text"></h3>
+      <div id="options"></div>
+      <button id="next" type="button" hidden>Next</button>
+      <p id="result" role="status"></p>
+      <form id="save-score" novalidate hidden>
+        <label for="player-name">Your name</label>
+        <input id="player-name" name="name" type="text" autocomplete="off">
+        <small id="player-name-error" class="error"></small>
+        <button type="submit">Save score</button>
+      </form>
+    </section>
+
+    <section id="leaderboard-section" aria-labelledby="leaderboard-title">
+      <h2 id="leaderboard-title">Leaderboard</h2>
+      <ol id="leaderboard"></ol>
+    </section>
+
+    <section id="add-section" aria-labelledby="add-title">
+      <h2 id="add-title">Add a question</h2>
+      <form id="add-question" novalidate>
+        <label for="q-text">Question</label>
+        <input id="q-text" name="text" type="text">
+        <small id="q-text-error" class="error"></small>
+
+        <label for="q-category">Category</label>
+        <select id="q-category" name="category"></select>
+
+        <fieldset>
+          <legend>Options (fill at least 2)</legend>
+          <label for="q-option-1">Option 1</label>
+          <input id="q-option-1" name="option1" type="text">
+          <label for="q-option-2">Option 2</label>
+          <input id="q-option-2" name="option2" type="text">
+          <label for="q-option-3">Option 3</label>
+          <input id="q-option-3" name="option3" type="text">
+          <label for="q-option-4">Option 4</label>
+          <input id="q-option-4" name="option4" type="text">
+          <small id="q-options-error" class="error"></small>
+        </fieldset>
+
+        <label for="q-answer">Correct option</label>
+        <select id="q-answer" name="answer">
+          <option value="1">Option 1</option>
+          <option value="2">Option 2</option>
+          <option value="3">Option 3</option>
+          <option value="4">Option 4</option>
+        </select>
+        <small id="q-answer-error" class="error"></small>
+
+        <button type="submit">Add question</button>
+      </form>
+      <p id="form-message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
