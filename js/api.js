@@ -1,5 +1,3 @@
-JavaScript
-
  // api.js - Loading JSON with fetch (Lecture 11)
 import Question from "./question.js";
 
