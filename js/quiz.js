@@ -1,26 +1,24 @@
-// quiz.js - one round of the quiz (lecture 6: private fields, getters)
-import { QUESTIONS_PER_ROUND, POINTS_PER_CORRECT, STREAK_BONUS } from "./config.js";
+import  Question  from "./question.js";
+import { QUESTIONS_PER_ROUND,
+         POINTS_PER_CORRECT,
+         STREAK_BONUS } from "./config.js";
 
 export default class Quiz {
   #questions;
-  #index;
-  #score;
-  #streak;
-  #correctCount;
-  #history;
+  #perRound;
+  #index = 0;
+  #correctCount = 0;
+  #streak = 0;
+  #points = 0;
 
   constructor(questions, perRound = QUESTIONS_PER_ROUND) {
     if (!Array.isArray(questions) || questions.length === 0) {
-      throw new Error("Questions must be a non-empty array");
+      throw new Error("questions must be a non-empty array");
     }
 
     const limit = Math.max(1, Number(perRound) || QUESTIONS_PER_ROUND);
-    this.#questions = questions.slice(0, limit);
-    this.#index = 0;
-    this.#score = 0;
-    this.#streak = 0;
-    this.#correctCount = 0;
-    this.#history = [];
+    this.#perRound = limit;
+    this.#questions = questions.slice(0, limit).map((q) => this.#ensureQuestion(q));
   }
 
   get total() {
@@ -31,80 +29,74 @@ export default class Quiz {
     return this.#index;
   }
 
-  get current() {
-    return this.isFinished ? null : this.#questions[this.#index];
-  }
-
   get score() {
-    return this.#score;
+    return this.#points;
   }
 
   get streak() {
     return this.#streak;
   }
 
-  get correctCount() {
-    return this.#correctCount;
-  }
-
   get isFinished() {
     return this.#index >= this.#questions.length;
   }
 
-  answer(optionIndex) {
-    if (this.isFinished) {
-      throw new Error("Quiz is already finished");
+   get current() {
+    if (this.isFinished) return null;
+    return this.#questions[this.#index];
+   }
+
+   get correctCount() {
+    return this.#correctCount;
+   }
+   
+  
+  summary() {
+    const total = this.total;
+    const correct = this.#correctCount;
+    const percent = Math.round((correct / total) * 100);
+    return { total, correct, percent, score: this.score };
+  }
+  answer(choiceIndex) {
+    const question = this.current;
+    if (!question) {
+      throw new Error("Quiz is finished");
     }
 
-    const question = this.#questions[this.#index];
-    const correctIndex =
-      question.answer ?? question.correctIndex ?? question.answerIndex;
-    const isCorrect =
-      typeof question.isCorrect === "function"
-        ? question.isCorrect(optionIndex)
-        : optionIndex === correctIndex;
+    const correct = Boolean(question.isCorrect(choiceIndex));
 
-    let pointsEarned = 0;
-    if (isCorrect) {
-      this.#streak += 1;
+    let earned =0;
+    if (correct) {
       this.#correctCount += 1;
-      const bonus = this.#streak > 1 ? (this.#streak - 1) * STREAK_BONUS : 0;
-      pointsEarned = POINTS_PER_CORRECT + bonus;
-      this.#score += pointsEarned;
+      this.#streak += 1;
+      earned += POINTS_PER_CORRECT;
+
+      if (this.#streak % 3 === 0) {
+        earned += STREAK_BONUS;
+      }
     } else {
       this.#streak = 0;
     }
-
-    this.#history.push({
-      questionId: question.id ?? this.#index,
-      optionIndex,
-      correctIndex,
-      isCorrect,
-      pointsEarned,
-    });
+    this.#points += earned;
 
     this.#index += 1;
 
     return {
-      isCorrect,
-      correctIndex,
-      pointsEarned,
-      score: this.#score,
-      streak: this.#streak,
-      isFinished: this.isFinished,
+      correct,
+      points: earned,
+      correctAnswer: question.answer,
     };
   }
 
-  summary() {
-    return {
-      total: this.total,
-      answered: this.#history.length,
-      correctCount: this.#correctCount,
-      score: this.#score,
-      streak: this.#streak,
-      accuracy:
-        this.total > 0 ? Math.round((this.#correctCount / this.total) * 100) : 0,
-      history: [...this.#history],
-    };
+  #ensureQuestion(question) {
+    if (question && typeof question.isCorrect === "function") {
+      return question;
+    }
+
+    if (question && typeof question === "object") {
+      
+      return Question.fromJSON(question);
+    }
+    throw new TypeError("Invalid question object");
   }
 }
