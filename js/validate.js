@@ -45,8 +45,8 @@ export function validateAnswer(answerIndex, options) {
     typeof answerIndex !== "number" ||
     !Number.isInteger(answerIndex) ||
     answerIndex < 0 ||
-    answerIndex >= options.length
-  ) {
+    answerIndex >= options.length )
+   {
     return "The correct answer must be one of the filled options.";
   }
 
