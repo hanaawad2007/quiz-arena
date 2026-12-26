@@ -7,7 +7,7 @@ export async function getJSON(url, timeoutMs = 5000) {
   });
 
   if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`HTTP ${response.status}`);
   }
 
   return await response.json();
