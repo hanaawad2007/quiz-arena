@@ -1,4 +1,3 @@
-JavaScript
 // stats.js - pure helpers for arrays (Lecture 5)
 
 export function categoriesOf(questions) {
