@@ -1,12 +1,6 @@
 // question.js - one quiz question (Lecture 6: classes)
 export default class Question {
   constructor({ id, category, text, options, answer }) {
-    const hasValidId =
-      (typeof id === "string" && id.trim().length > 0) ||
-      (typeof id === "number" && Number.isFinite(id));
-    if (!hasValidId) {
-      throw new Error("Invalid question id");
-    }
 
     if (typeof category !== "string" || category.trim().length === 0) {
       throw new Error("Invalid question category");
@@ -36,9 +30,9 @@ export default class Question {
     }
 
     this.id = id;
-    this.category = category.trim();
-    this.text = text.trim();
-    this.options = options.map((opt) => opt.trim());
+    this.category = category;
+    this.text = text;
+    this.options = options;
     this.answer = answer;
   }
 
