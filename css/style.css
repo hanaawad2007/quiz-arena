@@ -5,5 +5,108 @@
    - #start must use var(--accent) as its background colour
    - visible rules for .active, .correct, .wrong and .invalid */
 :root {
-  --accent: #000000; /* TODO: your personal colour */
+  --accent: #1d4ed8; /* TODO: your personal colour */
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  line-height: 1.6;
+  padding: 20px;
+}
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+h1 {
+  color: var(--accent);
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+header p {
+  color: #64748b;
+  font-size: 16px;
+}
+section {
+  background: #ffffff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  color: #1e293b;
+  margin-top: 0;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 8px;
+}
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+#categories button {
+  margin: 4px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 16px;
+  background: #ffffff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+.active {
+  background-color: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.correct {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 2px solid #22c55e;
+}
+
+.wrong {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #ef4444;
+}
+
+.invalid {
+  border: 2px solid #ef4444;
+  background-color: #fef2f2;
 }
